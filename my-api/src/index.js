@@ -1,15 +1,32 @@
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
+    const headers = {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, x-api-key",
+    };
 
-    // Simple route handling
-    if (url.pathname === "/api/hello") {
+    // Handle CORS preflight
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers });
+    }
+
+    // ✅ Step 1: Check for correct API key
+    const apiKey = request.headers.get("x-api-key");
+    const VALID_KEY = env.MY_SECRET_KEY; // stored securely in environment variable
+
+    if (apiKey !== VALID_KEY) {
       return new Response(
-        JSON.stringify({ message: "Hello from Atharva’s Cloudflare Worker API!" }),
-        { headers: { "Content-Type": "application/json" } }
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers }
       );
     }
 
-    return new Response("Not Found", { status: 404 });
+    // ✅ Step 2: Handle normal request
+    return new Response(
+      JSON.stringify({ message: "Authorized access ✅" }),
+      { headers }
+    );
   },
 };
