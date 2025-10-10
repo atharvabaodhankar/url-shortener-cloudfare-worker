@@ -1,0 +1,148 @@
+{
+	"info": {
+		"name": "URL Shortener API",
+		"description": "Test collection for Cloudflare Workers URL Shortener",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8787",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "dev-secret-key-123",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Create Short URL",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"url\": \"https://github.com/cloudflare/workers-sdk\",\n  \"customCode\": \"cf-workers\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/shorten",
+					"host": ["{{base_url}}"],
+					"path": ["shorten"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. Create Random Short URL",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"url\": \"https://developers.cloudflare.com/workers/\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/shorten",
+					"host": ["{{base_url}}"],
+					"path": ["shorten"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. Get URL Statistics",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/stats/cf-workers",
+					"host": ["{{base_url}}"],
+					"path": ["stats", "cf-workers"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. Test Redirect (Manual)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/cf-workers",
+					"host": ["{{base_url}}"],
+					"path": ["cf-workers"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5. Delete Short URL",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/cf-workers",
+					"host": ["{{base_url}}"],
+					"path": ["cf-workers"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6. Test Unauthorized Access",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "wrong-key"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"url\": \"https://example.com\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/shorten",
+					"host": ["{{base_url}}"],
+					"path": ["shorten"]
+				}
+			},
+			"response": []
+		}
+	]
+}
