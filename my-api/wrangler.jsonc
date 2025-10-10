@@ -13,8 +13,7 @@
 	"kv_namespaces": [
 		{
 			"binding": "URL_STORE",
-			"id": "your-kv-namespace-id",
-			"preview_id": "your-preview-kv-namespace-id"
+			"id": "f48f18b376c34735bea5d94d6843a2ba"
 		}
 	]
 	/**
