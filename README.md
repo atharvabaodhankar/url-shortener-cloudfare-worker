@@ -2,6 +2,9 @@
 
 A fast, secure URL shortener built with Cloudflare Workers and KV storage. Create short links, track clicks, and manage your URLs with a simple REST API.
 
+**🚀 Live Demo:** [https://my-api.baodhankaratharva.workers.dev](https://my-api.baodhankaratharva.workers.dev)  
+**📂 GitHub:** [https://github.com/atharvabaodhankar/url-shortener-cloudfare-worker](https://github.com/atharvabaodhankar/url-shortener-cloudfare-worker)
+
 ## ✨ Features
 
 - **🚀 Fast redirects** - Global edge network for instant redirects
@@ -28,8 +31,8 @@ Use this key to test all endpoints immediately - no setup required!
 ### Setup
 1. **Clone and install**:
    ```bash
-   git clone <your-repo>
-   cd my-api
+   git clone https://github.com/atharvabaodhankar/url-shortener-cloudfare-worker
+   cd url-shortener-cloudfare-worker/my-api
    npm install
    ```
 
@@ -68,7 +71,7 @@ Use this key to test all endpoints immediately - no setup required!
 ## 📚 API Documentation
 
 ### Base URL
-- **Production**: `https://your-worker.your-subdomain.workers.dev`
+- **Production**: `https://my-api.baodhankaratharva.workers.dev`
 - **Local**: `http://127.0.0.1:8787`
 
 ### Authentication
@@ -108,7 +111,7 @@ x-api-key: your-secret-key
 **Response (201):**
 ```json
 {
-  "shortUrl": "https://your-domain.com/my-link",
+  "shortUrl": "https://my-api.baodhankaratharva.workers.dev/my-link",
   "longUrl": "https://example.com/very/long/url",
   "shortCode": "my-link",
   "clicks": 0
@@ -138,7 +141,7 @@ x-api-key: your-secret-key
   "shortCode": "my-link",
   "longUrl": "https://example.com/very/long/url",
   "clicks": 42,
-  "shortUrl": "https://your-domain.com/my-link"
+  "shortUrl": "https://my-api.baodhankaratharva.workers.dev/my-link"
 }
 ```
 
@@ -159,7 +162,7 @@ Redirects to the original long URL. **No authentication required.**
 
 **Example:**
 ```bash
-curl -I https://your-domain.com/my-link
+curl -I https://my-api.baodhankaratharva.workers.dev/my-link
 # HTTP/1.1 302 Found
 # Location: https://example.com/very/long/url
 ```
@@ -195,7 +198,7 @@ x-api-key: your-secret-key
 
 **Create a short URL:**
 ```bash
-curl -X POST https://your-domain.com/shorten \
+curl -X POST https://my-api.baodhankaratharva.workers.dev/shorten \
   -H "Content-Type: application/json" \
   -H "x-api-key: 112233" \
   -d '{"url": "https://github.com/cloudflare/workers-sdk"}'
@@ -203,18 +206,18 @@ curl -X POST https://your-domain.com/shorten \
 
 **Get statistics:**
 ```bash
-curl https://your-domain.com/stats/abc123 \
+curl https://my-api.baodhankaratharva.workers.dev/stats/abc123 \
   -H "x-api-key: 112233"
 ```
 
 **Use the short URL:**
 ```bash
-curl -I https://your-domain.com/abc123
+curl -I https://my-api.baodhankaratharva.workers.dev/abc123
 ```
 
 **Delete a short URL:**
 ```bash
-curl -X DELETE https://your-domain.com/abc123 \
+curl -X DELETE https://my-api.baodhankaratharva.workers.dev/abc123 \
   -H "x-api-key: 112233"
 ```
 
@@ -222,7 +225,7 @@ curl -X DELETE https://your-domain.com/abc123 \
 
 **Create short URL:**
 ```javascript
-const response = await fetch('https://your-domain.com/shorten', {
+const response = await fetch('https://my-api.baodhankaratharva.workers.dev/shorten', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -235,12 +238,12 @@ const response = await fetch('https://your-domain.com/shorten', {
 });
 
 const data = await response.json();
-console.log(data.shortUrl); // https://your-domain.com/my-link
+console.log(data.shortUrl); // https://my-api.baodhankaratharva.workers.dev/my-link
 ```
 
 **Get statistics:**
 ```javascript
-const stats = await fetch('https://your-domain.com/stats/my-link', {
+const stats = await fetch('https://my-api.baodhankaratharva.workers.dev/stats/my-link', {
   headers: { 'x-api-key': '112233' }
 }).then(r => r.json());
 
@@ -289,7 +292,7 @@ See `wrangler.jsonc` for deployment settings.
 wrangler deploy
 
 # Your API will be available at:
-# https://my-api.your-subdomain.workers.dev
+# https://my-api.baodhankaratharva.workers.dev
 ```
 
 ### Custom Domain

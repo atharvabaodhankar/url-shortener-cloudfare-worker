@@ -7,7 +7,7 @@
 	"variable": [
 		{
 			"key": "base_url",
-			"value": "http://127.0.0.1:8787",
+			"value": "https://my-api.baodhankaratharva.workers.dev",
 			"type": "string"
 		},
 		{

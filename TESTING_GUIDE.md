@@ -10,17 +10,17 @@ Comprehensive testing guide for the URL Shortener API using multiple tools and a
 
 ### Test Environment Variables
 ```bash
-# Demo/Testing
-BASE_URL="https://your-worker.your-subdomain.workers.dev"
+# Demo/Testing (Production)
+BASE_URL="https://my-api.baodhankaratharva.workers.dev"
 API_KEY="112233"  # Demo API key for testing
 
 # Local development
 BASE_URL="http://127.0.0.1:8787"
-API_KEY="5555"  # Your local dev key
+API_KEY="112233"  # Local dev key
 
 # Production testing  
-BASE_URL="https://your-worker.your-subdomain.workers.dev"
-API_KEY="your-production-key"
+BASE_URL="https://my-api.baodhankaratharva.workers.dev"
+API_KEY="112233"  # Demo key or your production key
 ```
 
 ## 📮 Postman Testing
@@ -124,8 +124,8 @@ Invoke-WebRequest -Uri "$BASE_URL/test123" -MaximumRedirection 0
 
 Create `test-suite.js`:
 ```javascript
-const API_BASE = 'http://127.0.0.1:8787';
-const API_KEY = '5555';
+const API_BASE = 'https://my-api.baodhankaratharva.workers.dev';
+const API_KEY = '112233';
 
 async function runTests() {
   console.log('🧪 Starting API Test Suite\n');
@@ -220,8 +220,8 @@ Create `test_api.py`:
 import requests
 import json
 
-API_BASE = 'http://127.0.0.1:8787'
-API_KEY = '5555'
+API_BASE = 'https://my-api.baodhankaratharva.workers.dev'
+API_KEY = '112233'
 
 def test_api():
     print('🧪 Starting API Test Suite\n')
@@ -394,7 +394,7 @@ In your Worker code, debug logs will show in `wrangler dev` console:
 Add to your testing routine:
 ```bash
 # Simple health check
-curl -I https://your-domain.com/nonexistent
+curl -I https://my-api.baodhankaratharva.workers.dev/nonexistent
 # Should return 404, confirming API is responsive
 ```
 
@@ -410,7 +410,7 @@ Set up external monitoring:
 # monitor.sh - Check API health every 5 minutes
 
 while true; do
-  STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://your-domain.com/health-check)
+  STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://my-api.baodhankaratharva.workers.dev/health-check)
   if [ $STATUS -ne 404 ]; then
     echo "$(date): API unhealthy - Status: $STATUS"
     # Send alert (email, Slack, etc.)

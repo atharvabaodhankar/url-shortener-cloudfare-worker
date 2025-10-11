@@ -97,7 +97,7 @@ Should show `MY_SECRET_KEY` in the list.
 ### Option 1: Workers.dev Subdomain (Free)
 Your API will be available at:
 ```
-https://my-api.your-subdomain.workers.dev
+https://my-api.baodhankaratharva.workers.dev
 ```
 
 ### Option 2: Custom Domain
@@ -123,19 +123,19 @@ wrangler deploy
 
 **Expected output:**
 ```
-✨ Success! Deployed to https://my-api.your-subdomain.workers.dev
+✨ Success! Deployed to https://my-api.baodhankaratharva.workers.dev
 ```
 
 ### 2. Test Deployment
 ```bash
 # Test basic connectivity
-curl https://my-api.your-subdomain.workers.dev/nonexistent
+curl https://my-api.baodhankaratharva.workers.dev/nonexistent
 # Should return 404
 
 # Test API creation
-curl -X POST https://my-api.your-subdomain.workers.dev/shorten \
+curl -X POST https://my-api.baodhankaratharva.workers.dev/shorten \
   -H "Content-Type: application/json" \
-  -H "x-api-key: your-production-key" \
+  -H "x-api-key: 112233" \
   -d '{"url": "https://example.com"}'
 ```
 
@@ -166,7 +166,7 @@ wrangler tail my-api
 
 | Setting | Development | Production |
 |---------|-------------|------------|
-| **Base URL** | `http://127.0.0.1:8787` | `https://your-domain.com` |
+| **Base URL** | `http://127.0.0.1:8787` | `https://my-api.baodhankaratharva.workers.dev` |
 | **API Key** | Simple (in `.dev.vars`) | Strong (via `wrangler secret`) |
 | **KV Storage** | Local simulation | Global KV |
 | **Logs** | Console output | Cloudflare dashboard |
@@ -265,8 +265,8 @@ jobs:
 ### 1. Smoke Tests
 ```bash
 # Set your production URL and key
-PROD_URL="https://my-api.your-subdomain.workers.dev"
-API_KEY="your-production-key"
+PROD_URL="https://my-api.baodhankaratharva.workers.dev"
+API_KEY="112233"
 
 # Test 1: Create URL
 curl -X POST $PROD_URL/shorten \
@@ -288,7 +288,7 @@ curl -X DELETE $PROD_URL/test-prod \
 
 ### 2. Load Testing (Optional)
 Use tools like:
-- **Apache Bench**: `ab -n 1000 -c 10 https://your-domain.com/test-url`
+- **Apache Bench**: `ab -n 1000 -c 10 https://my-api.baodhankaratharva.workers.dev/test-url`
 - **Artillery**: For more complex load testing
 - **Postman**: Collection runner for API testing
 

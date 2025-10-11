@@ -4,10 +4,10 @@ Complete technical reference for the URL Shortener API.
 
 ## 🌐 Base Information
 
-| Environment | Base URL                                         |
-| ----------- | ------------------------------------------------ |
-| Production  | `https://your-worker.your-subdomain.workers.dev` |
-| Local Dev   | `http://127.0.0.1:8787`                          |
+| Environment | Base URL                                       |
+| ----------- | ---------------------------------------------- |
+| Production  | `https://my-api.baodhankaratharva.workers.dev` |
+| Local Dev   | `http://127.0.0.1:8787`                        |
 
 ## 🔐 Authentication
 
@@ -72,10 +72,10 @@ x-api-key: 112233
 
 ```json
 {
-	"shortUrl": "https://your-domain.com/my-code",
-	"longUrl": "https://example.com/long/url",
-	"shortCode": "my-code",
-	"clicks": 0
+  "shortUrl": "https://my-api.baodhankaratharva.workers.dev/my-code",
+  "longUrl": "https://example.com/long/url",
+  "shortCode": "my-code",
+  "clicks": 0
 }
 ```
 
@@ -120,10 +120,10 @@ x-api-key: 112233
 
 ```json
 {
-	"shortCode": "my-code",
-	"longUrl": "https://example.com/long/url",
-	"clicks": 42,
-	"shortUrl": "https://your-domain.com/my-code"
+  "shortCode": "my-code",
+  "longUrl": "https://example.com/long/url",
+  "clicks": 42,
+  "shortUrl": "https://my-api.baodhankaratharva.workers.dev/my-code"
 }
 ```
 
@@ -188,7 +188,7 @@ x-api-key: 112233
 
 ```json
 {
-	"message": "Short URL deleted"
+  "message": "Short URL deleted"
 }
 ```
 
@@ -244,10 +244,10 @@ Access-Control-Allow-Headers: Content-Type, Authorization, x-api-key
 
 ```typescript
 interface ShortUrl {
-	shortCode: string; // The short identifier
-	longUrl: string; // Original URL
-	clicks: number; // Number of times accessed
-	shortUrl: string; // Full short URL
+  shortCode: string; // The short identifier
+  longUrl: string; // Original URL
+  clicks: number; // Number of times accessed
+  shortUrl: string; // Full short URL
 }
 ```
 
@@ -255,8 +255,8 @@ interface ShortUrl {
 
 ```typescript
 interface CreateRequest {
-	url: string; // Required: URL to shorten
-	customCode?: string; // Optional: Custom short code
+  url: string; // Required: URL to shorten
+  customCode?: string; // Optional: Custom short code
 }
 ```
 
@@ -264,7 +264,7 @@ interface CreateRequest {
 
 ```typescript
 interface ErrorResponse {
-	error: string; // Human-readable error message
+  error: string; // Human-readable error message
 }
 ```
 
@@ -337,7 +337,7 @@ All errors return JSON with consistent structure:
 
 ```json
 {
-	"error": "Human-readable error message"
+  "error": "Human-readable error message"
 }
 ```
 
@@ -362,7 +362,7 @@ In development mode, the API logs debug information:
 Use any endpoint to verify API is running:
 
 ```bash
-curl -I https://your-domain.com/nonexistent
+curl -I https://my-api.baodhankaratharva.workers.dev/nonexistent
 # Should return 404, confirming API is responsive
 ```
 
@@ -413,42 +413,45 @@ curl -I https://your-domain.com/nonexistent
 
 ```javascript
 class UrlShortener {
-	constructor(baseUrl, apiKey) {
-		this.baseUrl = baseUrl;
-		this.apiKey = apiKey;
-	}
+  constructor(baseUrl, apiKey) {
+    this.baseUrl = baseUrl;
+    this.apiKey = apiKey;
+  }
 
-	async shorten(url, customCode) {
-		const response = await fetch(`${this.baseUrl}/shorten`, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				'x-api-key': this.apiKey,
-			},
-			body: JSON.stringify({ url, customCode }),
-		});
-		return response.json();
-	}
+  async shorten(url, customCode) {
+    const response = await fetch(`${this.baseUrl}/shorten`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": this.apiKey,
+      },
+      body: JSON.stringify({ url, customCode }),
+    });
+    return response.json();
+  }
 
-	async getStats(shortCode) {
-		const response = await fetch(`${this.baseUrl}/stats/${shortCode}`, {
-			headers: { 'x-api-key': this.apiKey },
-		});
-		return response.json();
-	}
+  async getStats(shortCode) {
+    const response = await fetch(`${this.baseUrl}/stats/${shortCode}`, {
+      headers: { "x-api-key": this.apiKey },
+    });
+    return response.json();
+  }
 
-	async delete(shortCode) {
-		const response = await fetch(`${this.baseUrl}/${shortCode}`, {
-			method: 'DELETE',
-			headers: { 'x-api-key': this.apiKey },
-		});
-		return response.json();
-	}
+  async delete(shortCode) {
+    const response = await fetch(`${this.baseUrl}/${shortCode}`, {
+      method: "DELETE",
+      headers: { "x-api-key": this.apiKey },
+    });
+    return response.json();
+  }
 }
 
 // Usage
-const shortener = new UrlShortener('https://your-domain.com', 'your-api-key');
-const result = await shortener.shorten('https://example.com');
+const shortener = new UrlShortener(
+  "https://my-api.baodhankaratharva.workers.dev",
+  "112233"
+);
+const result = await shortener.shorten("https://example.com");
 ```
 
 ### Python
@@ -481,7 +484,7 @@ class UrlShortener:
         return response.json()
 
 # Usage
-shortener = UrlShortener('https://your-domain.com', 'your-api-key')
+shortener = UrlShortener('https://my-api.baodhankaratharva.workers.dev', '112233')
 result = shortener.shorten('https://example.com')
 ```
 
