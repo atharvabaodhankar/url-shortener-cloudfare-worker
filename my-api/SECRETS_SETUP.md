@@ -57,6 +57,6 @@ wrangler deploy
 
 ## 📝 Current Setup
 
-- **Local key**: `dev-secret-key-123` (in `.dev.vars`)
+- **Demo/Local key**: `112233` (in `.dev.vars`)
 - **Production key**: Set via `wrangler secret put MY_SECRET_KEY`
-- **Postman collection**: Pre-configured with local key
+- **Postman collection**: Pre-configured with demo key `112233`

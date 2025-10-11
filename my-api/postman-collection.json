@@ -12,7 +12,7 @@
 		},
 		{
 			"key": "api_key",
-			"value": "dev-secret-key-123",
+			"value": "112233",
 			"type": "string"
 		}
 	],
