@@ -13,16 +13,52 @@ export default {
 			return new Response(null, { headers });
 		}
 
-		// Public route - redirect short URLs (no auth needed)
-		if (request.method === 'GET' && url.pathname.length > 1) {
-			const shortCode = url.pathname.slice(1);
+		// GET /stats/:code - Get URL statistics (check this BEFORE redirect route)
+		if (request.method === 'GET' && url.pathname.startsWith('/stats/')) {
+			const apiKey = request.headers.get('x-api-key');
+			if (apiKey !== env.MY_SECRET_KEY) {
+				return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers });
+			}
+
+			const shortCode = url.pathname.split('/')[2];
+			console.log(`[DEBUG] Looking for stats for shortCode: "${shortCode}"`);
+
 			const longUrl = await env.URL_STORE.get(shortCode);
+			console.log(`[DEBUG] Found longUrl: "${longUrl}"`);
+
+			const clicks = (await env.URL_STORE.get(`clicks:${shortCode}`)) || '0';
+			console.log(`[DEBUG] Found clicks: "${clicks}"`);
+
+			if (!longUrl) {
+				console.log(`[DEBUG] No longUrl found for shortCode: "${shortCode}"`);
+				return new Response(JSON.stringify({ error: 'Short URL not found' }), { status: 404, headers });
+			}
+
+			return new Response(
+				JSON.stringify({
+					shortCode,
+					longUrl,
+					clicks: parseInt(clicks),
+					shortUrl: `${url.origin}/${shortCode}`,
+				}),
+				{ headers }
+			);
+		}
+
+		// Public route - redirect short URLs (no auth needed)
+		if (request.method === 'GET' && url.pathname.length > 1 && !url.pathname.startsWith('/stats/')) {
+			const shortCode = url.pathname.slice(1);
+			console.log(`[DEBUG] Redirect request for shortCode: "${shortCode}"`);
+
+			const longUrl = await env.URL_STORE.get(shortCode);
+			console.log(`[DEBUG] Found longUrl for redirect: "${longUrl}"`);
 
 			if (longUrl) {
 				// Track click count
 				const clickKey = `clicks:${shortCode}`;
 				const currentClicks = (await env.URL_STORE.get(clickKey)) || '0';
 				await env.URL_STORE.put(clickKey, String(parseInt(currentClicks) + 1));
+				console.log(`[DEBUG] Updated clicks from ${currentClicks} to ${parseInt(currentClicks) + 1}`);
 
 				return Response.redirect(longUrl, 302);
 			}
@@ -60,27 +96,6 @@ export default {
 					longUrl,
 					shortCode,
 					clicks: 0,
-				}),
-				{ headers }
-			);
-		}
-
-		// GET /stats/:code - Get URL statistics
-		if (request.method === 'GET' && url.pathname.startsWith('/stats/')) {
-			const shortCode = url.pathname.split('/')[2];
-			const longUrl = await env.URL_STORE.get(shortCode);
-			const clicks = (await env.URL_STORE.get(`clicks:${shortCode}`)) || '0';
-
-			if (!longUrl) {
-				return new Response(JSON.stringify({ error: 'Short URL not found' }), { status: 404, headers });
-			}
-
-			return new Response(
-				JSON.stringify({
-					shortCode,
-					longUrl,
-					clicks: parseInt(clicks),
-					shortUrl: `${url.origin}/${shortCode}`,
 				}),
 				{ headers }
 			);
